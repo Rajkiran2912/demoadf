@@ -1,0 +1,71 @@
+{
+	"name": "trigger_file",
+	"properties": {
+		"activities": [
+			{
+				"name": "triggerfile",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"wildcardFolderPath": "source_folder",
+							"wildcardFileName": {
+								"value": "@pipeline().parameters.filename",
+								"type": "Expression"
+							},
+							"deleteFilesAfterCompletion": false
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_FS",
+						"type": "DatasetReference",
+						"parameters": {
+							"Container_name": "source"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SINK_DS_FILE",
+						"type": "DatasetReference",
+						"parameters": {
+							"folder": "target_folder2"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"filename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-18T16:27:35Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,127 @@
+{
+	"name": "Email_demo_multiple",
+	"properties": {
+		"activities": [
+			{
+				"name": "emaildemo",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "logicappsbody",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://prod-18.centralindia.logic.azure.com:443/workflows/2a0c055987974cb7b848f593f5ba26d2/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=YDr5CYrckiCvbsutEkE90_IkDoolTFgigLWpJz7O-c8",
+					"body": {
+						"value": "@variables('logicapps_body')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "logicappsbody",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "prepareemailsubject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "emailbody",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logicapps_body",
+					"value": {
+						"value": "{\"email_receipient\":\"@{pipeline().parameters.email_receipient}\",\n\"subject\":\"@{variables('emailsubject')}\",\n\"body\":\"@{variables('emailbody')}\"\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "prepareemailsubject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "emailsubject",
+					"value": {
+						"value": "ingestion completed",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "emailbody",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "emailbody",
+					"value": {
+						"value": "Ingestion process has been completed for all the tables and below is the status @{pipeline().parameters.status} pipeline runid = @{pipeline().RunId}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"status": {
+				"type": "string"
+			},
+			"email_receipient": {
+				"type": "array"
+			}
+		},
+		"variables": {
+			"logicapps_body": {
+				"type": "String"
+			},
+			"emailsubject": {
+				"type": "String"
+			},
+			"emailreceipient": {
+				"type": "String"
+			},
+			"emailbody": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-16T10:37:38Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

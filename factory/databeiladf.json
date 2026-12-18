@@ -1,0 +1,22 @@
+{
+	"name": "databeiladf",
+	"properties": {
+		"globalParameters": {
+			"email_receipient": {
+				"type": "string",
+				"value": "rajreddy291297@gmail.com"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e4147a1d-355b-4d65-adc2-731df078fe0d",
+		"tenantId": "960b9e45-5209-492d-8648-6ca605c866d5"
+	}
+}
